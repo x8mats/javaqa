@@ -1,6 +1,5 @@
 package ru.bulgakov.qa.webshop.test;
 
-import com.codeborne.selenide.Configuration;
 import io.qameta.allure.Link;
 import io.qameta.allure.Owner;
 import io.qameta.allure.Severity;
@@ -33,8 +32,6 @@ public class CartTest extends TestBase
     @Link(name = "TASK-4")
     void addItemToCartTest()
     {
-        Configuration.holdBrowserOpen = true;
-
         String itemQuantity = "2";
 
         open(WEB_SHOP_URL, WsProductsPage.class)

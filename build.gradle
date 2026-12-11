@@ -26,14 +26,15 @@ repositories {
 
 dependencies {
     testImplementation platform("io.qameta.allure:allure-bom:$allureVersion")
-
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testImplementation 'com.codeborne:selenide:7.13.0'
     testImplementation 'net.datafaker:datafaker:2.7.0'
+    testImplementation 'org.aeonbits.owner:owner:1.0.12'
     testImplementation "io.qameta.allure:allure-junit5"
     testImplementation "io.qameta.allure:allure-selenide"
 }
 
 test {
     useJUnitPlatform()
+    systemProperties(System.getProperties())
 }
