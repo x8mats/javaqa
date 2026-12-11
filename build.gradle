@@ -38,3 +38,45 @@ test {
     useJUnitPlatform()
     systemProperties(System.getProperties())
 }
+
+/*
+task positiveTest(type: Test){
+    useJUnitPlatform{
+        includeTags 'positive'
+    }
+}
+
+task negativeTest(type: Test){
+    useJUnitPlatform{
+        includeTags 'negative'
+    }
+}
+*/
+
+task uiTest(type: Test) {
+    useJUnitPlatform {
+        def tag = System.getProperty("tag")
+        // если тег указан  запускаем - ui + tag
+        // если нет - только ui
+        if (tag != null && !tag.isBlank()) {
+            includeTags("UI & ${tag}")
+        } else {
+            includeTags("UI")
+        }
+    }
+    systemProperties(System.getProperties())
+}
+
+task apiTest(type: Test) {
+    useJUnitPlatform {
+        def tag = System.getProperty("tag")
+        // если тег указан  запускаем - ui + tag
+        // если нет - только ui
+        if (tag != null && !tag.isBlank()) {
+            includeTags("API & ${tag}")
+        } else {
+            includeTags("API")
+        }
+    }
+    systemProperties(System.getProperties())
+}

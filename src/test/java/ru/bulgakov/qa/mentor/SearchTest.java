@@ -19,7 +19,7 @@ public class SearchTest extends TestBase
 {
     @Test
     @DisplayName("Проверить что цена обучения - 47 000 рублей")
-    @Tag("Positive")
+    //@Tag("Positive")
     @Severity(SeverityLevel.NORMAL)
     @Owner("matsjov")
     @Link(name = "TASK-0")

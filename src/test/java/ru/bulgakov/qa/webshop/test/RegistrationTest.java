@@ -22,7 +22,7 @@ public class RegistrationTest extends TestBase{
 
     @Test
     @Owner("me")
-    @Tag("positive")
+    //@Tag("positive")
     @Severity(CRITICAL)
     @Epic("Авторизация")
     @Feature("Регистрация")
