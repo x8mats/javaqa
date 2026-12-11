@@ -53,11 +53,12 @@ task negativeTest(type: Test){
 }
 */
 
-task uiTest(type: Test) {
+tasks.register('uiTest', Test) {
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
     useJUnitPlatform {
         def tag = System.getProperty("tag")
-        // если тег указан  запускаем - ui + tag
-        // если нет - только ui
         if (tag != null && !tag.isBlank()) {
             includeTags("UI & ${tag}")
         } else {
@@ -67,11 +68,12 @@ task uiTest(type: Test) {
     systemProperties(System.getProperties())
 }
 
-task apiTest(type: Test) {
+tasks.register('apiTest', Test) {
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
     useJUnitPlatform {
         def tag = System.getProperty("tag")
-        // если тег указан  запускаем - ui + tag
-        // если нет - только ui
         if (tag != null && !tag.isBlank()) {
             includeTags("API & ${tag}")
         } else {
