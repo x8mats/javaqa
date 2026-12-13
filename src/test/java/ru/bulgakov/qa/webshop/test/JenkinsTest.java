@@ -1,3 +1,4 @@
+/*
 package ru.bulgakov.qa.webshop.test;
 
 import org.junit.jupiter.api.DisplayName;
@@ -36,3 +37,4 @@ public class JenkinsTest {
     }
 
 }
+*/

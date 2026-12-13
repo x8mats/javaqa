@@ -4,9 +4,7 @@ import io.qameta.allure.Link;
 import io.qameta.allure.Owner;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import ru.bulgakov.qa.TestBase;
 import ru.bulgakov.qa.webshop.pages.WsProductsPage;
 import ru.bulgakov.qa.webshop.steps.AuthSteps;
@@ -26,6 +24,7 @@ public class CartTest extends TestBase
     }
 
     @Test
+    @Tags({@Tag("UI"), @Tag("positive")})
     @DisplayName("Проверка функциональности корзины")
     @Severity(SeverityLevel.BLOCKER)
     @Owner("matsjov")

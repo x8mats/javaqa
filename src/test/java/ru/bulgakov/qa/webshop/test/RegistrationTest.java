@@ -3,10 +3,7 @@ package ru.bulgakov.qa.webshop.test;
 import com.codeborne.selenide.Configuration;
 import io.qameta.allure.*;
 import net.datafaker.Faker;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import ru.bulgakov.qa.TestBase;
 import ru.bulgakov.qa.webshop.pages.WsWelcomePage;
 
@@ -22,7 +19,7 @@ public class RegistrationTest extends TestBase{
 
     @Test
     @Owner("me")
-    //@Tag("positive")
+    @Tags({@Tag("UI"), @Tag("positive")})
     @Severity(CRITICAL)
     @Epic("Авторизация")
     @Feature("Регистрация")
@@ -30,7 +27,7 @@ public class RegistrationTest extends TestBase{
     @Link("TASK-2")
     @DisplayName("Успешная регистрация нового пользователя")
     @Description("Создаем нового пользователя со случайными данными через интерфейс")
-    void a(){
+    void registrationTest(){
         String email = faker.internet().emailAddress();
         String password = faker.harryPotter().character() + faker.number().positive();
 

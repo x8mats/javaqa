@@ -6,10 +6,7 @@ import io.qameta.allure.Owner;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import net.datafaker.Faker;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
 import ru.bulgakov.qa.TestBase;
@@ -48,6 +45,7 @@ public class LoginTest extends TestBase
         }
 
         @Test
+        @Tags({@Tag("UI"), @Tag("positive")})
         @DisplayName("Проверка успешности логина")
         @Severity(SeverityLevel.CRITICAL)
         @Owner("matsjov")
@@ -69,6 +67,7 @@ public class LoginTest extends TestBase
 
 
     @ParameterizedTest(name="Авторизация с невалидным email: {0}")
+    @Tags({@Tag("UI"), @Tag("negative")})
     @CsvFileSource(resources = "/email.csv")
     @Severity(SeverityLevel.MINOR)
     @Owner("matsjov")
